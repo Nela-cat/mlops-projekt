@@ -12,9 +12,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # Model bazowy (punkt odniesienia z domyslnymi hiperparametrami)
 baseline = RandomForestClassifier(random_state=42)
-baseline_cv = cross_val_score(
-    baseline, X_train, y_train, cv=5, scoring="accuracy"
-)
+baseline_cv = cross_val_score(baseline, X_train, y_train, cv=5, scoring="accuracy")
 baseline.fit(X_train, y_train)
 baseline_test_acc = baseline.score(X_test, y_test)
 
@@ -31,16 +29,12 @@ def objective(trial):
         "max_features": trial.suggest_categorical(
             "max_features", ["sqrt", "log2", None]
         ),
-        "criterion": trial.suggest_categorical(
-            "criterion", ["gini", "entropy"]
-        ),
+        "criterion": trial.suggest_categorical("criterion", ["gini", "entropy"]),
         "bootstrap": trial.suggest_categorical("bootstrap", [True, False]),
     }
 
     model = RandomForestClassifier(**params, random_state=42, n_jobs=-1)
-    score = cross_val_score(
-        model, X_train, y_train, cv=5, scoring="accuracy"
-    ).mean()
+    score = cross_val_score(model, X_train, y_train, cv=5, scoring="accuracy").mean()
     return score
 
 
@@ -54,16 +48,12 @@ if __name__ == "__main__":
         f"(odch. std. {baseline_cv.std():.4f})"
     )
     print(f"Baseline, dokladnosc testowa: {baseline_test_acc:.4f}")
-    print(
-        f"\nNajlepsza proba (best_trial.number): {study.best_trial.number}"
-    )
+    print(f"\nNajlepsza proba (best_trial.number): {study.best_trial.number}")
     print(f"Model strojony (7 hiperparam.), dokladnosc CV: {study.best_value:.4f}")
     print(f"Najlepsze hiperparametry: {study.best_params}")
 
     # Jednokrotna ocena najlepszego modelu na zbiorze testowym
-    best_model = RandomForestClassifier(
-        **study.best_params, random_state=42, n_jobs=-1
-    )
+    best_model = RandomForestClassifier(**study.best_params, random_state=42, n_jobs=-1)
     best_model.fit(X_train, y_train)
     tuned_test_acc = best_model.score(X_test, y_test)
     print(f"Model strojony (7 hiperparam.), dokladnosc testowa: {tuned_test_acc:.4f}")

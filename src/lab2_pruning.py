@@ -46,7 +46,8 @@ if __name__ == "__main__":
         direction="maximize",
         pruner=optuna.pruners.MedianPruner(
             n_startup_trials=5,  # pierwsze piec prob nigdy nie jest przycinanych
-            n_warmup_steps=20,   # zadna proba nie jest przycinana przed dwudziestym krokiem
+            n_warmup_steps=20,
+            # zadna proba nie jest przycinana przed dwudziestym krokiem
         ),
     )
     study_pruned.optimize(objective_pruning, n_trials=40)

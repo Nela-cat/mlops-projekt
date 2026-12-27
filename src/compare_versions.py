@@ -45,7 +45,4 @@ client.set_registered_model_alias(
     version=int(winner_ver),
 )
 
-print(
-    f"\nAlias '@champion' -> wersja {winner_ver} "
-    f"(f1_macro={winner_f1:.4f}; {note})."
-)
+print(f"\nAlias '@champion' -> wersja {winner_ver} (f1_macro={winner_f1:.4f}; {note}).")

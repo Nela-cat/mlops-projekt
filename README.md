@@ -29,3 +29,4 @@ uv pip install dvc
 
 # Próba odtworzenia danych z magazynu DVC
 dvc pull
+ 

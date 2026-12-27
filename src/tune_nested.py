@@ -26,9 +26,7 @@ def objective(trial: optuna.Trial) -> float:
     with mlflow.start_run(run_name=f"trial-{trial.number}", nested=True):
         mlflow.log_params(params)
         model = RandomForestClassifier(**params)
-        scores = cross_val_score(
-            model, X_train, y_train, cv=5, scoring="accuracy"
-        )
+        scores = cross_val_score(model, X_train, y_train, cv=5, scoring="accuracy")
         mean_score = float(scores.mean())
         mlflow.log_metric("cv_accuracy", mean_score)
         return mean_score

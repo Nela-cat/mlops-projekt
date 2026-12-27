@@ -59,6 +59,5 @@ with mlflow.start_run(run_name="model-finalny"):
     )
 
     print(
-        f"Zarejestrowano model '{MODEL_NAME}'. "
-        f"Accuracy: {acc:.4f}, F1 macro: {f1:.4f}"
+        f"Zarejestrowano model '{MODEL_NAME}'. Accuracy: {acc:.4f}, F1 macro: {f1:.4f}"
     )
