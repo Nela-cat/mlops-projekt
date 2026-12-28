@@ -5,7 +5,7 @@ ifeq ($(OS),Windows_NT)
 SHELL = cmd.exe
 endif
 
-.PHONY: install data lint format test tune train clean all
+.PHONY: install data lint format test tune train serve clean all
 
 install:
 	uv pip install -r requirements.txt
@@ -28,6 +28,9 @@ tune: data
 
 train: data
 	$(PYTHON) -m src.train
+
+serve:
+	$(PYTHON) -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --reload
 
 clean:
 ifeq ($(OS),Windows_NT)
