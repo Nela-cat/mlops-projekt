@@ -29,9 +29,9 @@ uv pip install dvc
 
 # Próba odtworzenia danych z magazynu DVC
 dvc pull
- 
+```
 
- ## Obrazy Docker i porównanie rozmiarów
+## Obrazy Docker i porównanie rozmiarów
 
 | Obraz | Wariant budowy | IMAGE ID | Rozmiar |
 | --- | --- | --- | --- |
