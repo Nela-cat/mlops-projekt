@@ -30,3 +30,12 @@ uv pip install dvc
 # Próba odtworzenia danych z magazynu DVC
 dvc pull
  
+
+ ## Obrazy Docker i porównanie rozmiarów
+
+| Obraz | Wariant budowy | IMAGE ID | Rozmiar |
+| --- | --- | --- | --- |
+| `projekt-api:0.1` | Jednoetapowy (single-stage) | `ba451e3cb6b8` | 1.12GB |
+| `projekt-api:0.2` | Wieloetapowy (multi-stage) | `32060a22c6a2` | 904MB |
+
+Wariant wieloetapowy jest mniejszy o około 216 MB (~19%). Różnica wynika głównie z użycia flagi `--no-cache-dir` podczas instalacji zależności oraz porzucenia pośredniego etapu `builder` — do finalnego obrazu trafiają wyłącznie gotowe pakiety skopiowane z `/install` do `/usr/local`, konfiguracja i kod aplikacji, bez pamięci podręcznej `pip` ani zbędnych artefaktów etapu budowania.
