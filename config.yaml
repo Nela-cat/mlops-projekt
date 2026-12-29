@@ -1,6 +1,15 @@
 mlflow:
   tracking_uri: http://127.0.0.1:5000
+  eksperyment: trening-finalny
 model:
   nazwa: breast_cancer
   alias: champion
   liczba_cech: 30
+optuna:
+  storage: sqlite:///optuna.db
+  study_name: breast_cancer
+  n_trials: 50
+trening:
+  domyslne_parametry:
+    n_estimators: 100
+    max_depth: 5

@@ -1,18 +1,27 @@
+import os
+from pathlib import Path
+
 import mlflow
 import mlflow.sklearn
 import optuna
+import yaml
 from mlflow.models import infer_signature
 from sklearn.ensemble import RandomForestClassifier
 
 from src.data import load_data, split_data
 from src.evaluate import evaluate_model
 
-STORAGE = "sqlite:///optuna.db"
-STUDY_NAME = "breast_cancer"
-TRACKING_URI = "http://127.0.0.1:5000"
-NAZWA_MODELU = "breast_cancer"
+SCIEZKA_KONFIGURACJI = Path(__file__).resolve().parent.parent / "config.yaml"
 
-DOMYSLNE_PARAMETRY = {"n_estimators": 100, "max_depth": 5}
+with open(SCIEZKA_KONFIGURACJI, encoding="utf-8") as plik:
+    KONFIGURACJA = yaml.safe_load(plik)
+
+STORAGE = KONFIGURACJA["optuna"]["storage"]
+STUDY_NAME = KONFIGURACJA["optuna"]["study_name"]
+TRACKING_URI = os.getenv("MLFLOW_URI", KONFIGURACJA["mlflow"]["tracking_uri"])
+EKSPERYMENT = KONFIGURACJA["mlflow"]["eksperyment"]
+NAZWA_MODELU = KONFIGURACJA["model"]["nazwa"]
+DOMYSLNE_PARAMETRY = KONFIGURACJA["trening"]["domyslne_parametry"]
 
 
 def get_best_params():
@@ -44,7 +53,7 @@ def main():
     print(f"Trafnosc modelu na zbiorze testowym: {accuracy:.4f}")
 
     mlflow.set_tracking_uri(TRACKING_URI)
-    mlflow.set_experiment("trening-finalny")
+    mlflow.set_experiment(EKSPERYMENT)
     with mlflow.start_run():
         mlflow.log_params(params)
         mlflow.log_metric("accuracy", accuracy)
