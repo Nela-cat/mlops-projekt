@@ -1,16 +1,26 @@
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 import mlflow.sklearn
 import numpy as np
+import yaml
 from fastapi import FastAPI, HTTPException
 from mlflow.tracking import MlflowClient
 from pydantic import BaseModel, Field
 
-MLFLOW_URI = "http://127.0.0.1:5000"
-NAZWA_MODELU = "breast_cancer"
-ALIAS_MODELU = "champion"
-LICZBA_CECH = 30
+# Sciezka do pliku konfiguracyjnego w katalogu glownym projektu
+SCIEZKA_KONFIGURACJI = Path(__file__).resolve().parent.parent / "config.yaml"
+
+with open(SCIEZKA_KONFIGURACJI, encoding="utf-8") as plik:
+    KONFIGURACJA = yaml.safe_load(plik)
+
+# Zmienna srodowiskowa ma pierwszenstwo przed wartoscia z pliku
+MLFLOW_URI = os.getenv("MLFLOW_URI", KONFIGURACJA["mlflow"]["tracking_uri"])
+NAZWA_MODELU = KONFIGURACJA["model"]["nazwa"]
+ALIAS_MODELU = KONFIGURACJA["model"]["alias"]
+LICZBA_CECH = KONFIGURACJA["model"]["liczba_cech"]
 
 WektorCech = Annotated[
     list[float],
@@ -129,3 +139,6 @@ def predict_batch(zadanie: ZadaniePredykcjiWsadowej):
         for indeks, klasa in enumerate(klasy)
     ]
     return OdpowiedzPredykcjiWsadowej(predykcje=predykcje)
+
+
+# test cache warstw
